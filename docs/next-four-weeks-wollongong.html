@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WOL 4wks</title>
+  <style>
+:root { color-scheme: light dark; --border:#d7d7d7; --muted:#666; --card:#fff; --bg:#f5f5f5; --text:#111; --hover:rgba(127,127,127,0.16); --active:rgba(127,127,127,0.24); --link-hover:#0645ad; --link-hover-bg:#eef5ff; }
+@media (prefers-color-scheme: dark) { :root { --border:#333; --muted:#aaa; --card:#171717; --bg:#0e0e0e; --text:#eee; --hover:rgba(255,255,255,0.12); --active:rgba(255,255,255,0.18); --link-hover:#8cc8ff; --link-hover-bg:#10283d; } }
+* { box-sizing: border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+header { padding:20px 24px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:2000; }
+h1 { margin:0 0 8px; font-size:24px; }
+nav { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+nav a { color:inherit; text-decoration:none; border:1px solid var(--border); padding:5px 8px; border-radius:999px; background:var(--bg); font-size:10px; line-height:1.2; transition:background .15s ease, border-color .15s ease, transform .15s ease; }
+nav a:hover, nav a:focus { background:var(--hover); border-color:var(--muted); text-decoration:none; }
+nav a.active { background:var(--active); border-color:var(--muted); font-weight:700; }
+main { padding:20px; max-width:1200px; margin:0 auto; }
+a { text-underline-offset:3px; }
+a:hover, a:focus { text-decoration:underline; }
+.summary { color:var(--muted); font-size:12px; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+.filters input, .filters select { padding:6px 8px; border:1px solid var(--border); border-radius:8px; min-width:170px; background:var(--card); color:var(--text); font-size:13px; }
+.event-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; }
+.card h2 { margin:0 0 7px; font-size:16px; line-height:1.25; }
+.meta { color:var(--muted); font-size:13px; line-height:1.45; }
+.status { display:inline-block; margin-top:8px; padding:3px 7px; border-radius:999px; font-size:11px; border:1px solid var(--border); }
+.status-sold-out, .status-cancelled { background:#7f1d1d; color:white; border-color:#7f1d1d; }
+.status-wait-list { background:#92400e; color:white; border-color:#92400e; }
+.status-available { background:#14532d; color:white; border-color:#14532d; }
+.card a { color:inherit; }
+.card a:hover, .card a:focus, .agenda-table a:hover, .agenda-table a:focus, td a:hover, td a:focus { color:var(--link-hover); background:var(--link-hover-bg); text-decoration:underline; text-decoration-thickness:2px; outline:2px solid transparent; border-radius:3px; }
+.group-heading { margin: 24px 0 8px; font-size: 19px; position: sticky; top: 120px; z-index: 1; background: var(--bg); padding: 8px 12px; border-bottom: 1px solid var(--border);}
+.empty { padding:16px; border:1px dashed var(--border); border-radius:12px; color:var(--muted); font-size:13px; }
+.table-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom: 2rem;}
+.agenda-table { table-layout:fixed; width:100%; }
+.agenda-table col.col-link { width:52%; }
+.agenda-table col.col-date { width:24%; }
+.agenda-table col.col-venue { width:24%; }
+.agenda-table th, .agenda-table td { padding:5px 7px; font-size:12px; }
+.agenda-table a { color:inherit; }
+.agenda-mobile-venue { display:none; margin-top:3px; color:var(--muted); font-size:11px; line-height:1.3; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { padding:7px 9px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+th { background:var(--bg); }
+tbody tr:nth-child(even) { background:rgba(127,127,127,0.08); }
+tbody tr:nth-child(odd) { background:transparent; }
+tbody tr:hover, tbody tr:focus-within { background:var(--hover); }
+tr:last-child td { border-bottom:0; }
+@media (max-width: 700px) {
+  .agenda-table col.col-link { width:62%; }
+  .agenda-table col.col-date { width:38%; }
+  .agenda-table col.col-venue { width:0; }
+  .agenda-table th:nth-child(3), .agenda-table td:nth-child(3) { display:none; }
+  .agenda-table th, .agenda-table td { font-size:11px; padding:5px 6px; }
+  .agenda-mobile-venue { display:block; }
+  .group-heading { top:188px;}
+}
+ul.smallPls {font-size: 11px; padding-bottom: 15px;}
+.smallPls li {padding: 2px;}
+.back-to-top { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:3; color:inherit; text-decoration:none; border:1px solid var(--border); background:var(--card); padding:7px 10px; border-radius:999px; font-size:12px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.back-to-top:hover, .back-to-top:focus { background:var(--card); border-color:var(--muted); text-decoration:none; transform:translateX(-50%) translateY(-2px); }
+</style>
+</head>
+<body id="top">
+<header>
+  <h1>WOL 4wks</h1>
+  <div class="summary">19 events. Generated 15 Dec 2026, 5:09 AM.</div>
+  <nav>
+    <a href="summary.html">Summary</a>
+    <a href="next-four-weeks-canberra-queanbeyan-t.html">CBR/QBN 4wks T</a>
+    <a href="next-four-weeks-t.html">All 4wks T</a>
+    <a href="next-four-weeks-canberra-queanbeyan.html">CBR/QBN 4wks</a>
+    <a href="next-four-weeks-wollongong.html">WOL 4wks</a>
+    <a href="next-four-weeks-sydney.html">SYD 4wks</a>
+    <a href="next-four-weeks.html">All 4wks</a>
+    <a href="index.html">All upcoming</a>
+    <a href="sold-out.html">Sold out / wait list</a>
+    <a href="by-location.html">By location</a>
+    <a href="maps.html">Maps</a>
+    <a href="events.json">Raw JSON</a>
+  </nav>
+</header>
+<main>
+<h2 class="group-heading">Week of 14 - 20 Dec 2026</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.moshtix.com.au/v2/event/santa-photos-at-uow-merry-bright-christmas-markets/202670" target="_blank" rel="noopener">Santa Photos at UOW - Merry &amp; Bright Christmas Markets</a><div class="agenda-mobile-venue">University of Wollongong</div></td><td>Tue 15 Dec 2026<br><span class="summary">3:00 PM</span></td><td>University of Wollongong</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/trivia-tuesdays-la-la-las-wollongong/202441" target="_blank" rel="noopener">Trivia Tuesdays // La La La&#x27;s Wollongong</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Tue 15 Dec 2026<br><span class="summary">7:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/dustin-dollins-fine-mess-australian-tour-w-speed-fairy-ashpit/202872" target="_blank" rel="noopener">Dustin Dollin&#x27;s Fine Mess - Australian Tour w/ Speed Fairy // Ashpit</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Wed 16 Dec 2026<br><span class="summary">7:30 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.wsec.com.au/events/the_wiggles_sparkle_big__show_2026" target="_blank" rel="noopener">The Wiggles Sparkle! BIG SHOW</a><div class="agenda-mobile-venue">WIN Entertainment Centre</div></td><td>Thu 17 Dec 2026<br><span class="summary">10:00 AM</span></td><td>WIN Entertainment Centre</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/joker-jackpot-la-la-las-wollongong/202449" target="_blank" rel="noopener">Joker Jackpot // La La La&#x27;s Wollongong</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Thu 17 Dec 2026<br><span class="summary">4:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/was-permanent-—-‘corpses-ask-more-questions-than-they-give-answers’-single-releas/202995" target="_blank" rel="noopener">was permanent — ‘Corpses Ask More Questions Than They Give Answers’ Single Release w/ SILVAS // Livvy B // Fever Pitch</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Thu 17 Dec 2026<br><span class="summary">7:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/bah-humbug-a-rocknroll-xmas-party-featuring-dead-creek-meza-margaux-a/203119" target="_blank" rel="noopener">Bah Humbug - a rock&#x27;n&#x27;roll xmas party - Featuring Dead Creek // Meza // Margaux Apollo // Almost Honest</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Fri 18 Dec 2026<br><span class="summary">7:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/a-very-l-o-w-xmas-vol-3/202144" target="_blank" rel="noopener">A Very L.O.W Xmas Vol: 3</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Sat 19 Dec 2026<br><span class="summary">2:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/fun-prison-–-free-weekly-rock-roll-party-–-w-96-tears-wellness-coach/202456" target="_blank" rel="noopener">Fun Prison – FREE Weekly Rock &amp; Roll Party – w/ 96 Tears &amp; Wellness Coach</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Sat 19 Dec 2026<br><span class="summary">11:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.wsec.com.au/events/hawks_v_melbourne_united_sun_20_dec_2026" target="_blank" rel="noopener">Illawarra Hawks v Melbourne United</a><div class="agenda-mobile-venue">WIN Sports &amp; Entertainment Centres</div></td><td>Sun 20 Dec 2026<br><span class="summary">3:00 PM</span></td><td>WIN Sports &amp; Entertainment Centres</td></tr>
+<tr><td><a href="https://www.wsec.com.au/events/n2026_27_a_leagues_women__sydney_fc_v_central_coas" target="_blank" rel="noopener">2026-27 A-Leagues Women: Sydney FC v Central Coast Mariners</a><div class="agenda-mobile-venue">WIN Sports &amp; Entertainment Centres</div></td><td>Sun 20 Dec 2026<br><span class="summary">5:00 PM</span></td><td>WIN Sports &amp; Entertainment Centres</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/ocæn-sunburn-album-launch-w-loose-surface-ren-the-rudeboys/201700" target="_blank" rel="noopener">Ocæn &#x27;Sunburn&#x27; Album Launch w/ Loose Surface // Ren &amp; the Rudeboys</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Sun 20 Dec 2026<br><span class="summary">6:00 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.ticketmaster.com.au/a-very-furnace-christmas-2026-thirroul-20-12-2026/event/13006541B4C4D5DB" target="_blank" rel="noopener">Sunday, 20 December 2026 at 6:30 pm Sun 20 Dec 6:30 pm A Very Furnace Christmas 2026</a><div class="agenda-mobile-venue">Anita&#x27;s Theatre</div></td><td>Sun 20 Dec 2026<br><span class="summary">6:30 PM</span></td><td>Anita&#x27;s Theatre</td></tr></tbody></table></div>
+<h2 class="group-heading">Week of 21 - 27 Dec 2026</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.wsec.com.au/events/hawks_v_nz_breakers_sun_27_dec_2026" target="_blank" rel="noopener">Illawarra Hawks v New Zealand Breakers</a><div class="agenda-mobile-venue">WIN Sports &amp; Entertainment Centres</div></td><td>Sun 27 Dec 2026<br><span class="summary">3:00 PM</span></td><td>WIN Sports &amp; Entertainment Centres</td></tr></tbody></table></div>
+<h2 class="group-heading">Week of 28 Dec 2026 - 3 Jan 2027</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.wsec.com.au/events/hawks_v_sem_phoenix_thurs_31_dec_2026" target="_blank" rel="noopener">Illawarra Hawks v South East Melbourne Phoenix</a><div class="agenda-mobile-venue">WIN Sports &amp; Entertainment Centres</div></td><td>Thu 31 Dec 2026<br><span class="summary">5:30 PM</span></td><td>WIN Sports &amp; Entertainment Centres</td></tr></tbody></table></div>
+<h2 class="group-heading">Week of 4 - 10 Jan 2027</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.moshtix.com.au/v2/event/rhodes-sienna-smith-east-coast-summer-stretch-tour-w-special-guests/203247" target="_blank" rel="noopener">Rhodes &amp; Sienna Smith - East Coast Summer Stretch Tour w/ Special Guests</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Thu 7 Jan 2027<br><span class="summary">7:30 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/chasing-astrid-ordinary-life-tour-w-silvia-lane-unmikely/201629" target="_blank" rel="noopener">Chasing Astrid &#x27;Ordinary Life&#x27; Tour w/ Silvia Lane &amp; Unmikely</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Fri 8 Jan 2027<br><span class="summary">7:30 PM</span></td><td>La La La&#x27;s</td></tr>
+<tr><td><a href="https://www.ticketmaster.com.au/jimeoin-thirroul-09-01-2027/event/13006538B7548D1D" target="_blank" rel="noopener">Jimeoin</a><div class="agenda-mobile-venue">Anita&#x27;s Theatre</div></td><td>Sat 9 Jan 2027<br><span class="summary">7:30 PM</span></td><td>Anita&#x27;s Theatre</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/ruby-fields-regional-tour-w-steve-bourk/202169" target="_blank" rel="noopener">Ruby Fields Regional Tour w/ Steve Bourk</a><div class="agenda-mobile-venue">La La La&#x27;s</div></td><td>Sat 9 Jan 2027<br><span class="summary">7:30 PM</span></td><td>La La La&#x27;s</td></tr></tbody></table></div>
+</main>
+<a class="back-to-top" href="#top">Back to top</a>
+<script>
+const currentFile = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('nav a').forEach(link => {
+  const hrefFile = link.getAttribute('href').split('/').pop();
+  if (hrefFile === currentFile) link.classList.add('active');
+});
+const search = document.querySelector('#search');
+const city = document.querySelector('#city');
+const status = document.querySelector('#status');
+function applyFilters() {
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const matchesSearch = !search || text.includes(search.value.toLowerCase());
+    const matchesCity = !city || !city.value || card.dataset.city === city.value;
+    const matchesStatus = !status || !status.value || card.dataset.status === status.value;
+    card.style.display = matchesSearch && matchesCity && matchesStatus ? '' : 'none';
+  });
+}
+[search, city, status].forEach(el => el && el.addEventListener('input', applyFilters));
+</script>
+</body>
+</html>

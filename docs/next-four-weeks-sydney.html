@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SYD 4wks</title>
+  <style>
+:root { color-scheme: light dark; --border:#d7d7d7; --muted:#666; --card:#fff; --bg:#f5f5f5; --text:#111; --hover:rgba(127,127,127,0.16); --active:rgba(127,127,127,0.24); --link-hover:#0645ad; --link-hover-bg:#eef5ff; }
+@media (prefers-color-scheme: dark) { :root { --border:#333; --muted:#aaa; --card:#171717; --bg:#0e0e0e; --text:#eee; --hover:rgba(255,255,255,0.12); --active:rgba(255,255,255,0.18); --link-hover:#8cc8ff; --link-hover-bg:#10283d; } }
+* { box-sizing: border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+header { padding:20px 24px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:2000; }
+h1 { margin:0 0 8px; font-size:24px; }
+nav { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+nav a { color:inherit; text-decoration:none; border:1px solid var(--border); padding:5px 8px; border-radius:999px; background:var(--bg); font-size:10px; line-height:1.2; transition:background .15s ease, border-color .15s ease, transform .15s ease; }
+nav a:hover, nav a:focus { background:var(--hover); border-color:var(--muted); text-decoration:none; }
+nav a.active { background:var(--active); border-color:var(--muted); font-weight:700; }
+main { padding:20px; max-width:1200px; margin:0 auto; }
+a { text-underline-offset:3px; }
+a:hover, a:focus { text-decoration:underline; }
+.summary { color:var(--muted); font-size:12px; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 14px; }
+.filters input, .filters select { padding:6px 8px; border:1px solid var(--border); border-radius:8px; min-width:170px; background:var(--card); color:var(--text); font-size:13px; }
+.event-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; }
+.card h2 { margin:0 0 7px; font-size:16px; line-height:1.25; }
+.meta { color:var(--muted); font-size:13px; line-height:1.45; }
+.status { display:inline-block; margin-top:8px; padding:3px 7px; border-radius:999px; font-size:11px; border:1px solid var(--border); }
+.status-sold-out, .status-cancelled { background:#7f1d1d; color:white; border-color:#7f1d1d; }
+.status-wait-list { background:#92400e; color:white; border-color:#92400e; }
+.status-available { background:#14532d; color:white; border-color:#14532d; }
+.card a { color:inherit; }
+.card a:hover, .card a:focus, .agenda-table a:hover, .agenda-table a:focus, td a:hover, td a:focus { color:var(--link-hover); background:var(--link-hover-bg); text-decoration:underline; text-decoration-thickness:2px; outline:2px solid transparent; border-radius:3px; }
+.group-heading { margin: 24px 0 8px; font-size: 19px; position: sticky; top: 120px; z-index: 1; background: var(--bg); padding: 8px 12px; border-bottom: 1px solid var(--border);}
+.empty { padding:16px; border:1px dashed var(--border); border-radius:12px; color:var(--muted); font-size:13px; }
+.table-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom: 2rem;}
+.agenda-table { table-layout:fixed; width:100%; }
+.agenda-table col.col-link { width:52%; }
+.agenda-table col.col-date { width:24%; }
+.agenda-table col.col-venue { width:24%; }
+.agenda-table th, .agenda-table td { padding:5px 7px; font-size:12px; }
+.agenda-table a { color:inherit; }
+.agenda-mobile-venue { display:none; margin-top:3px; color:var(--muted); font-size:11px; line-height:1.3; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { padding:7px 9px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+th { background:var(--bg); }
+tbody tr:nth-child(even) { background:rgba(127,127,127,0.08); }
+tbody tr:nth-child(odd) { background:transparent; }
+tbody tr:hover, tbody tr:focus-within { background:var(--hover); }
+tr:last-child td { border-bottom:0; }
+@media (max-width: 700px) {
+  .agenda-table col.col-link { width:62%; }
+  .agenda-table col.col-date { width:38%; }
+  .agenda-table col.col-venue { width:0; }
+  .agenda-table th:nth-child(3), .agenda-table td:nth-child(3) { display:none; }
+  .agenda-table th, .agenda-table td { font-size:11px; padding:5px 6px; }
+  .agenda-mobile-venue { display:block; }
+  .group-heading { top:188px;}
+}
+ul.smallPls {font-size: 11px; padding-bottom: 15px;}
+.smallPls li {padding: 2px;}
+.back-to-top { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:3; color:inherit; text-decoration:none; border:1px solid var(--border); background:var(--card); padding:7px 10px; border-radius:999px; font-size:12px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+.back-to-top:hover, .back-to-top:focus { background:var(--card); border-color:var(--muted); text-decoration:none; transform:translateX(-50%) translateY(-2px); }
+</style>
+</head>
+<body id="top">
+<header>
+  <h1>SYD 4wks</h1>
+  <div class="summary">56 events. Generated 15 Dec 2026, 5:09 AM.</div>
+  <nav>
+    <a href="summary.html">Summary</a>
+    <a href="next-four-weeks-canberra-queanbeyan-t.html">CBR/QBN 4wks T</a>
+    <a href="next-four-weeks-t.html">All 4wks T</a>
+    <a href="next-four-weeks-canberra-queanbeyan.html">CBR/QBN 4wks</a>
+    <a href="next-four-weeks-wollongong.html">WOL 4wks</a>
+    <a href="next-four-weeks-sydney.html">SYD 4wks</a>
+    <a href="next-four-weeks.html">All 4wks</a>
+    <a href="index.html">All upcoming</a>
+    <a href="sold-out.html">Sold out / wait list</a>
+    <a href="by-location.html">By location</a>
+    <a href="maps.html">Maps</a>
+    <a href="events.json">Raw JSON</a>
+  </nav>
+</header>
+<main>
+<h2 class="group-heading">Week of 14 - 20 Dec 2026</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.moshtix.com.au/v2/event/show-me-the-body/200881" target="_blank" rel="noopener">Show Me The Body</a><div class="agenda-mobile-venue">Liberty Hall</div></td><td>Tue 15 Dec 2026<br><span class="summary">7:00 PM</span></td><td>Liberty Hall</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/f3miii/199090" target="_blank" rel="noopener">F3MIII</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Tue 15 Dec 2026<br><span class="summary">7:30 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://afterpayarena.com.au/event/queens-of-the-stone-age" target="_blank" rel="noopener">Queens of the Stone Age</a><div class="agenda-mobile-venue">Afterpay Arena</div></td><td>Tue 15 December 2026</td><td>Afterpay Arena</td></tr>
+<tr><td><a href="https://afterpayarena.com.au/event/sydney-kings-26-27-season" target="_blank" rel="noopener">Sydney Kings 26/27 Season</a><div class="agenda-mobile-venue">Afterpay Arena</div></td><td>Tue 15 December 2026</td><td>Afterpay Arena</td></tr>
+<tr><td><a href="https://www.enmoretheatre.com.au/event/remi-wolf-2/" target="_blank" rel="noopener">REMI WOLF</a><div class="agenda-mobile-venue">Enmore Theatre</div></td><td>Tue 15 Dec 2026</td><td>Enmore Theatre</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/twisted-teens-usa/199315" target="_blank" rel="noopener">TWISTED TEENS (USA)</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Wed 16 Dec 2026<br><span class="summary">7:30 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/2016lyfe-smokedope2016-ghostfacekush-bartesianwater/200922" target="_blank" rel="noopener">2016LYFE [smokedope2016] + [ghostfacekush] + [BARTESIANWATER]</a><div class="agenda-mobile-venue">Liberty Hall</div></td><td>Wed 16 Dec 2026<br><span class="summary">8:00 PM</span></td><td>Liberty Hall</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/debaser-presents-slow-down-soldier-national-ep-tour-finale/202464" target="_blank" rel="noopener">Debaser Presents : Slow Down Soldier - National EP Tour Finale</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Thu 17 Dec 2026<br><span class="summary">7:00 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=251724" target="_blank" rel="noopener">Deez Nuts | Crowbar Birthday Week</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Thu 17 Dec 2026</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://tiktokentcent.com/event/love-actually-in-concert/" target="_blank" rel="noopener">Love Actually in Concert</a><div class="agenda-mobile-venue">ICC Sydney</div></td><td>Thu 17 December 2026</td><td>ICC Sydney</td></tr>
+<tr><td><a href="https://www.metrotheatre.com.au/event/underscores-gg2333/" target="_blank" rel="noopener">underscores</a><div class="agenda-mobile-venue">Metro Theatre</div></td><td>Thu 17 Dec 2026 - Fri 18 Dec 2026</td><td>Metro Theatre</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/beenwasted/202520" target="_blank" rel="noopener">#beenwasted</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Fri 18 Dec 2026<br><span class="summary">7:00 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=252389" target="_blank" rel="noopener">Thy Art Is Murder | Crowbar Birthday Week</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Fri 18 Dec 2026</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.factorytheatre.com.au/event/vikaskladchikova/" target="_blank" rel="noopener">VIKASKLADCHIKOVA</a><div class="agenda-mobile-venue">Factory Theatre</div></td><td>Fri 18 Dec 2026</td><td>Factory Theatre</td></tr>
+<tr><td><a href="https://tiktokentcent.com/event/hasan-hates-ronny-ronny-hates-hasan" target="_blank" rel="noopener">HASAN HATES RONNY | RONNY HATES HASAN</a><div class="agenda-mobile-venue">ICC Sydney</div></td><td>Fri 18 December 2026</td><td>ICC Sydney</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/deftones-on-repeat-emo-vs-clowns/193858" target="_blank" rel="noopener">Deftones on Repeat &amp; Emo Vs Clowns</a><div class="agenda-mobile-venue">Oxford Art Factory - Gallery Bar</div></td><td>Sat 19 Dec 2026<br><span class="summary">8:00 PM</span></td><td>Oxford Art Factory - Gallery Bar</td></tr>
+<tr><td><a href="https://afterpayarena.com.au/event/the-wiggles-2" target="_blank" rel="noopener">The Wiggles</a><div class="agenda-mobile-venue">Afterpay Arena</div></td><td>Sat 19 December 2026</td><td>Afterpay Arena</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=252388" target="_blank" rel="noopener">Last Dinosaurs | Crowbar Birthday Week</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Sat 19 Dec 2026</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.enmoretheatre.com.au/event/a-very-furnace-christmas-3/" target="_blank" rel="noopener">A VERY FURNACE CHRISTMAS</a><div class="agenda-mobile-venue">Enmore Theatre</div></td><td>Sat 19 Dec 2026</td><td>Enmore Theatre</td></tr>
+<tr><td><a href="https://www.factorytheatre.com.au/event/freekin-weekends-x-banana-bomb-records-4/" target="_blank" rel="noopener">FREEKIN WEEKENDS X BANANA BOMB RECORDS</a><div class="agenda-mobile-venue">Factory Theatre</div></td><td>Sat 19 Dec 2026</td><td>Factory Theatre</td></tr>
+<tr><td><a href="https://iccsydney.com.au/events/the-holiday-in-concert/" target="_blank" rel="noopener">The Holiday in Concert</a><div class="agenda-mobile-venue">ICC Sydney</div></td><td>Sat 19 December 2026</td><td>ICC Sydney</td></tr>
+<tr><td><a href="https://www.manningbar.com/event/dj-seinfeld-%e2%98%85-summer-sessions-%e2%98%85/" target="_blank" rel="noopener">𝓢omewhere 𝓔lse ✧ DJ SEINFELD</a><div class="agenda-mobile-venue">Manning Bar</div></td><td>Sat 19 Dec 2026</td><td>Manning Bar</td></tr>
+<tr><td><a href="https://www.metrotheatre.com.au/event/cryptic-shift-uk/" target="_blank" rel="noopener">CRYPTIC SHIFT (UK)</a><div class="agenda-mobile-venue">Metro Theatre</div></td><td>Sat 19 Dec 2026</td><td>Metro Theatre</td></tr>
+<tr><td><a href="https://www.metrotheatre.com.au/event/pond/" target="_blank" rel="noopener">POND</a><div class="agenda-mobile-venue">Metro Theatre</div></td><td>Sat 19 Dec 2026</td><td>Metro Theatre</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=252391" target="_blank" rel="noopener">Catastrophe Panic and New Found Glory Tribute | Crowbar Birthday Week</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Sun 20 Dec 2026</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.factorytheatre.com.au/event/freekin-weekends-x-the-kick-back-3/" target="_blank" rel="noopener">FREEKIN WEEKENDS X THE KICK BACK</a><div class="agenda-mobile-venue">Factory Theatre</div></td><td>Sun 20 Dec 2026</td><td>Factory Theatre</td></tr></tbody></table></div>
+<h2 class="group-heading">Week of 21 - 27 Dec 2026</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.sydneycricketground.com.au/events/bbl_16_sydney_sixers_v_melbourne_renegades" target="_blank" rel="noopener">BBL|16: Sydney Sixers v Melbourne Renegades at the Sydney Cr</a><div class="agenda-mobile-venue">Sydney Cricket Ground</div></td><td>Tue 22 Dec 2026<br><span class="summary">5:45 PM</span></td><td>Sydney Cricket Ground</td></tr>
+<tr><td><a href="https://www.enmoretheatre.com.au/event/enmore-comedy-club-2026-7/" target="_blank" rel="noopener">ENMORE COMEDY CLUB 2026</a><div class="agenda-mobile-venue">Enmore Theatre</div></td><td>Tue 22 Dec 2026</td><td>Enmore Theatre</td></tr>
+<tr><td><a href="https://www.sydneycricketground.com.au/events/bbl_16_sydney_sixers_v_brisbane_heat" target="_blank" rel="noopener">BBL|16: Sydney Sixers v Brisbane Heat at the Sydney Cricket</a><div class="agenda-mobile-venue">Sydney Cricket Ground</div></td><td>Sat 26 Dec 2026<br><span class="summary">4:30 PM</span></td><td>Sydney Cricket Ground</td></tr>
+<tr><td><a href="https://www.manningbar.com/event/kyle-starkey-b2b-faster-horses-all-day-long/" target="_blank" rel="noopener">𝓢omewhere 𝓔lse ✧ KYLE STARKEY B2B FASTER HORSES (All Day Long)</a><div class="agenda-mobile-venue">Manning Bar</div></td><td>Sat 26 Dec 2026</td><td>Manning Bar</td></tr></tbody></table></div>
+<h2 class="group-heading">Week of 28 Dec 2026 - 3 Jan 2027</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.moshtix.com.au/v2/event/afrojamz-good-times-gathering-—-sydney-edition-new-years-eve-thur-dec-31s/202582" target="_blank" rel="noopener">Afrojamz: Good Times Gathering — Sydney Edition (( New Years Eve )) Thur, Dec 31st</a><div class="agenda-mobile-venue">Liberty Hall</div></td><td>Thu 31 Dec 2026<br><span class="summary">9:00 PM</span></td><td>Liberty Hall</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=254033" target="_blank" rel="noopener">NEW YEARS EMO presented by Last Words</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Thu 31 Dec 2026</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.manningbar.com/event/nye-but-gay/" target="_blank" rel="noopener">NYE BUT GAY ★ SUMMER SESSIONS ★</a><div class="agenda-mobile-venue">Manning Bar</div></td><td>Thu 31 Dec 2026</td><td>Manning Bar</td></tr>
+<tr><td><a href="https://www.sydneyoperahouse.com/contemporary-music/abc-new-years-eve-2026" target="_blank" rel="noopener">ABC New Year’s Eve (18+)</a><div class="agenda-mobile-venue">Sydney Opera House</div></td><td>Thu 31 Dec 2026</td><td>Sydney Opera House</td></tr>
+<tr><td><a href="https://www.factorytheatre.com.au/event/b-a-g-day01/" target="_blank" rel="noopener">B.A.G DAY01</a><div class="agenda-mobile-venue">Factory Theatre</div></td><td>Fri 1 Jan 2027</td><td>Factory Theatre</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=252794" target="_blank" rel="noopener">Curi Collective Presents: IMANU (NLD)</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Sat 2 Jan 2027</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/after/199173" target="_blank" rel="noopener">After</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Sun 3 Jan 2027<br><span class="summary">7:00 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://www.enmoretheatre.com.au/event/oskar-med-k/" target="_blank" rel="noopener">OSKAR MED K</a><div class="agenda-mobile-venue">Enmore Theatre</div></td><td>Sun 3 Jan 2027</td><td>Enmore Theatre</td></tr>
+<tr><td><a href="https://www.sydneyoperahouse.com/contemporary-music/all-you-need-love-2027" target="_blank" rel="noopener">All You Need Is Love</a><div class="agenda-mobile-venue">Sydney Opera House</div></td><td>Fri 1 –3 Jan 2027</td><td>Sydney Opera House</td></tr></tbody></table></div>
+<h2 class="group-heading">Week of 4 - 10 Jan 2027</h2>
+<div class="table-wrap"><table class="agenda-table"><colgroup><col class="col-link"><col class="col-date"><col class="col-venue"></colgroup><thead><tr><th>Link</th><th>Date</th><th>Venue</th></tr></thead><tbody><tr><td><a href="https://www.sydneycricketground.com.au/events/n2027_new_year_s_test__australia_v_new_zealand" target="_blank" rel="noopener">New Year&#x27;s Pink Test: Australia v New Zealand | Sydney Crick</a><div class="agenda-mobile-venue">Sydney Cricket Ground</div></td><td>Mon 4 Jan 2027<br><span class="summary">7:30 AM</span></td><td>Sydney Cricket Ground</td></tr>
+<tr><td><a href="https://www.enmoretheatre.com.au/event/vince-staples/" target="_blank" rel="noopener">VINCE STAPLES (US)</a><div class="agenda-mobile-venue">Enmore Theatre</div></td><td>Wed 6 Jan 2027</td><td>Enmore Theatre</td></tr>
+<tr><td><a href="https://www.sydneycricketground.com.au/events/n2026_27_new_year_s_test__australia_v_new_zealand_" target="_blank" rel="noopener">New Year&#x27;s Pink Test: Australia v England | Sydney Cricket G</a><div class="agenda-mobile-venue">Sydney Cricket Ground</div></td><td>Thu 7 Jan 2027<br><span class="summary">9:30 AM</span></td><td>Sydney Cricket Ground</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/breaking-sound-ft-static-haven-more/200307" target="_blank" rel="noopener">Breaking Sound ft. Static Haven &amp; more</a><div class="agenda-mobile-venue">Oxford Art Factory - Gallery Bar</div></td><td>Thu 7 Jan 2027<br><span class="summary">7:00 PM</span></td><td>Oxford Art Factory - Gallery Bar</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=254010" target="_blank" rel="noopener">Start of Year Space Party</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Thu 7 Jan 2027</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.metrotheatre.com.au/event/nia-archives-2/" target="_blank" rel="noopener">NIA ARCHIVES</a><div class="agenda-mobile-venue">Metro Theatre</div></td><td>Thu 7 Jan 2027</td><td>Metro Theatre</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/polly-mid-air-station-at-oxford-art-factory-free-entry/203410" target="_blank" rel="noopener">Polly &amp; Mid-Air Station at Oxford Art Factory [FREE ENTRY]</a><div class="agenda-mobile-venue">Oxford Art Factory - Gallery Bar</div></td><td>Fri 8 Jan 2027<br><span class="summary">8:00 PM</span></td><td>Oxford Art Factory - Gallery Bar</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/run-the-numbers-ft-4am-kru-uk/200201" target="_blank" rel="noopener">RUN THE NUMBERS ft. 4AM KRU [UK]</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Fri 8 Jan 2027<br><span class="summary">9:00 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://www.enmoretheatre.com.au/event/swae-lee/" target="_blank" rel="noopener">SWAE LEE (US)</a><div class="agenda-mobile-venue">Enmore Theatre</div></td><td>Fri 8 Jan 2027</td><td>Enmore Theatre</td></tr>
+<tr><td><a href="https://www.factorytheatre.com.au/event/the-bear-pack-4/" target="_blank" rel="noopener">THE BEAR PACK</a><div class="agenda-mobile-venue">Factory Theatre</div></td><td>Fri 8 Jan 2027</td><td>Factory Theatre</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/popular-music-free-entry/203102" target="_blank" rel="noopener">Popular Music [FREE ENTRY]</a><div class="agenda-mobile-venue">Oxford Art Factory - Gallery Bar</div></td><td>Sat 9 Jan 2027<br><span class="summary">7:30 PM</span></td><td>Oxford Art Factory - Gallery Bar</td></tr>
+<tr><td><a href="https://www.moshtix.com.au/v2/event/soichi-terada-jp-live-and-system-olympia-uk-live/203614" target="_blank" rel="noopener">Soichi Terada [JP/LIVE] and System Olympia [UK/LIVE]</a><div class="agenda-mobile-venue">Oxford Art Factory - Main Room</div></td><td>Sat 9 Jan 2027<br><span class="summary">9:00 PM</span></td><td>Oxford Art Factory - Main Room</td></tr>
+<tr><td><a href="https://crowbarsyd.oztix.com.au/Default.aspx?Event=252555" target="_blank" rel="noopener">Green Day • Weezer • Fall Out Boy tribute</a><div class="agenda-mobile-venue">Crowbar Sydney</div></td><td>Sat 9 Jan 2027</td><td>Crowbar Sydney</td></tr>
+<tr><td><a href="https://www.factorytheatre.com.au/event/lachy-doley/" target="_blank" rel="noopener">LACHY DOLEY</a><div class="agenda-mobile-venue">Factory Theatre</div></td><td>Sat 9 Jan 2027</td><td>Factory Theatre</td></tr>
+<tr><td><a href="https://www.manningbar.com/event/o-b-f-down-under-tour-%e2%98%85-summer-sessions-%e2%98%85/" target="_blank" rel="noopener">O.B.F THE DUBQUAKE EXPERIENCE ★ SUMMER SESSIONS ★</a><div class="agenda-mobile-venue">Manning Bar</div></td><td>Sat 9 Jan 2027</td><td>Manning Bar</td></tr>
+<tr><td><a href="https://www.sydneycricketground.com.au/events/bbl_16__sydney_sixers_v_perth_scorchers" target="_blank" rel="noopener">BBL|16: Sydney Sixers v Perth Scorchers at the Sydney Cricke</a><div class="agenda-mobile-venue">Sydney Cricket Ground</div></td><td>Sun 10 Jan 2027<br><span class="summary">12:45 PM</span></td><td>Sydney Cricket Ground</td></tr>
+<tr><td><a href="https://premier.ticketek.com.au/shows/Show.aspx?sh=CIRQEMP27" target="_blank" rel="noopener">Cirque Empire</a><div class="agenda-mobile-venue">Sydney Coliseum Theatre</div></td><td>Sun 10 Jan 2027</td><td>Sydney Coliseum Theatre</td></tr></tbody></table></div>
+</main>
+<a class="back-to-top" href="#top">Back to top</a>
+<script>
+const currentFile = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('nav a').forEach(link => {
+  const hrefFile = link.getAttribute('href').split('/').pop();
+  if (hrefFile === currentFile) link.classList.add('active');
+});
+const search = document.querySelector('#search');
+const city = document.querySelector('#city');
+const status = document.querySelector('#status');
+function applyFilters() {
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const matchesSearch = !search || text.includes(search.value.toLowerCase());
+    const matchesCity = !city || !city.value || card.dataset.city === city.value;
+    const matchesStatus = !status || !status.value || card.dataset.status === status.value;
+    card.style.display = matchesSearch && matchesCity && matchesStatus ? '' : 'none';
+  });
+}
+[search, city, status].forEach(el => el && el.addEventListener('input', applyFilters));
+</script>
+</body>
+</html>
